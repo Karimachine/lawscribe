@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import AppShell from './pages/AppShell';
+import ContractsPlaceholderPage from './pages/ContractsPlaceholderPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import AccountDeletedPage from './pages/AccountDeletedPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -30,6 +31,10 @@ function App() {
           <Route path="/app/keys" element={<AppShell />} />
           <Route path="/app/billing" element={<AppShell />} />
           <Route path="/app/team" element={<AppShell />} />
+          {/* TEMPORARY: placeholder for the not-yet-built Contracts feature.
+              Remove this route along with ContractsPlaceholderPage.jsx and
+              its nav entry in AppShell.jsx once the real feature ships. */}
+          <Route path="/contracts" element={<ContractsPlaceholderPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </ErrorBoundary>

@@ -1435,3 +1435,33 @@ button {
   max-width: 1200px;
   margin: 0 auto 1.5rem;
 }
+
+/* --- TEMPORARY: Contracts placeholder page --------------------------------
+   Remove this block along with ContractsPlaceholderPage.jsx, its route in
+   App.jsx, and its nav entry in AppShell.jsx once the real Contracts
+   feature ships. */
+.nav-soon-tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(184, 134, 11, 0.14);
+  color: var(--gold);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.coming-soon-badge {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(184, 134, 11, 0.08);
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* --- end temporary Contracts placeholder block --------------------------- */

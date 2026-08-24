@@ -1528,6 +1528,15 @@ function AppShell() {
               {t('nav_team')}
             </button>
           )}
+          {/* TEMPORARY: placeholder nav entry for the not-yet-built
+              Contracts feature. Visible to every signed-in user regardless
+              of plan -- no tier gate, since there's no real feature behind
+              it yet. Remove along with ContractsPlaceholderPage.jsx and its
+              route in App.jsx once the real feature ships. */}
+          <button className="nav-link" onClick={() => guardedNavigate('/contracts')}>
+            {t('nav_contracts')}
+            <span className="nav-soon-tag">{t('nav_contractsSoonTag')}</span>
+          </button>
           {user ? (
             <button className="nav-cta" onClick={signOut}>
               {t('nav_signOut')}

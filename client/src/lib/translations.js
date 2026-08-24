@@ -17,6 +17,10 @@ export const translations = {
     nav_apiKeys: 'API Keys',
     nav_billing: 'Billing',
     nav_team: 'Team',
+    // TEMPORARY: remove with ContractsPlaceholderPage.jsx once the real
+    // Contracts feature ships.
+    nav_contracts: 'Contracts',
+    nav_contractsSoonTag: 'Soon',
     nav_settings: 'Settings',
     nav_signOut: 'Sign out',
     nav_signIn: 'Sign in',
@@ -278,6 +282,10 @@ export const translations = {
     nav_apiKeys: 'Claves API',
     nav_billing: 'Facturación',
     nav_team: 'Equipo',
+    // TEMPORARY: remove with ContractsPlaceholderPage.jsx once the real
+    // Contracts feature ships.
+    nav_contracts: 'Contratos',
+    nav_contractsSoonTag: 'Próximamente',
     nav_settings: 'Ajustes',
     nav_signOut: 'Cerrar sesión',
     nav_signIn: 'Iniciar sesión',
