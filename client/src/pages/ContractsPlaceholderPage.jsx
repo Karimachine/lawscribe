@@ -76,11 +76,15 @@ function ContractsPlaceholderPage() {
       <main>
         <section className="section">
           <div className="section-header">
-            <span className="coming-soon-badge">Coming Soon</span>
+            <span className="section-label">Coming Soon</span>
             <h2>Contracts</h2>
-            <p className="section-sub">
-              Full contract lifecycle management -- drafting, tracking, and renewals -- is on the way; this page is a
-              placeholder until that feature ships.
+          </div>
+
+          <div className="disclaimer-box notice-box">
+            <h3>Coming soon</h3>
+            <p>
+              Contract lifecycle management -- draft, track, and manage contracts alongside your other documents --
+              is currently in development. This page is a placeholder and will be replaced when the feature ships.
             </p>
           </div>
         </section>

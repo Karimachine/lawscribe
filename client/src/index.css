@@ -1439,7 +1439,15 @@ button {
 /* --- TEMPORARY: Contracts placeholder page --------------------------------
    Remove this block along with ContractsPlaceholderPage.jsx, its route in
    App.jsx, and its nav entry in AppShell.jsx once the real Contracts
-   feature ships. */
+   feature ships. (The page body itself reuses .section-label and
+   .disclaimer-box, already defined above for Privacy/Terms -- .notice-box
+   below is just a color override so a "Coming Soon" notice doesn't read as
+   a red warning like Privacy/Terms' legal disclaimers do.) */
+.disclaimer-box.notice-box {
+  border-color: rgba(184, 134, 11, 0.28);
+  background: rgba(184, 134, 11, 0.06);
+}
+
 .nav-soon-tag {
   display: inline-block;
   margin-left: 0.35rem;
@@ -1451,17 +1459,5 @@ button {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   vertical-align: middle;
-}
-
-.coming-soon-badge {
-  display: inline-flex;
-  margin-bottom: 1rem;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  background: rgba(184, 134, 11, 0.08);
-  color: var(--gold);
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 /* --- end temporary Contracts placeholder block --------------------------- */
