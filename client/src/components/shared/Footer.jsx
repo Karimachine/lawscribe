@@ -12,7 +12,7 @@ function Footer() {
         <Link to="/login">Login</Link>
         <Link to="/privacy">Privacy</Link>
         <Link to="/terms">Terms</Link>
-        <a href="mailto:hello@lawscribe.app">Contact</a>
+        <Link to="/contact">Contact</Link>
       </div>
       <div className="footer-copy">© 2026 LawScribe. Not a law firm.</div>
     </footer>

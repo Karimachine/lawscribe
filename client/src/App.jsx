@@ -1,6 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import HelpPlaceholderPage from './pages/HelpPlaceholderPage';
 import AppShell from './pages/AppShell';
 import ContractsPlaceholderPage from './pages/ContractsPlaceholderPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
@@ -19,6 +21,11 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          {/* TEMPORARY: placeholder for the not-yet-built Help center.
+              Remove this route along with HelpPlaceholderPage.jsx and the
+              Help link in ContactPage.jsx once real help content ships. */}
+          <Route path="/help" element={<HelpPlaceholderPage />} />
           <Route path="/privacy" element={<PrivacyPolicyPage />} />
           <Route path="/terms" element={<TermsOfServicePage />} />
           <Route path="/login" element={<AppShell />} />

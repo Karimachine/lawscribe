@@ -427,6 +427,22 @@ button {
   color: rgba(26, 23, 20, 0.72);
 }
 
+/* Inline text links within body copy (section-sub, disclaimer-box
+   paragraphs) -- everywhere else, links are nav/footer items with their
+   own explicit styling, so there was no reset for a plain link sitting
+   inside a sentence until now. */
+.section-sub a,
+.disclaimer-box p a {
+  color: var(--gold);
+  text-decoration-color: rgba(184, 134, 11, 0.4);
+  text-underline-offset: 0.15em;
+}
+
+.section-sub a:hover,
+.disclaimer-box p a:hover {
+  text-decoration-color: currentColor;
+}
+
 .doc-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
