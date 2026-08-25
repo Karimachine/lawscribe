@@ -14,7 +14,7 @@ export const plans = [
     price: '$0',
     period: '/mo',
     description: 'Try LawScribe with no commitment.',
-    features: ['3 documents / month', 'Access to core document types', 'Community support'],
+    features: ['3 documents / month', 'NDA & Service Contract only', 'Community support'],
     cta: 'Get Started',
     featured: false
   },
