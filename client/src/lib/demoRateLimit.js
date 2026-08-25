@@ -2,12 +2,14 @@ const STORAGE_KEY = 'lawscribe_demo_generations';
 const MAX_PER_WINDOW = 3;
 const WINDOW_MS = 60 * 60 * 1000; // 1 hour
 
-// TODO: This is a client-side, localStorage-based limiter for the public demo
-// only. It is NOT a real rate limit — it's trivially bypassed by clearing
-// localStorage, switching browsers, or using incognito mode. Before relying
-// on this for cost control in production, add a server-side limiter to
-// client/api/generate.js (e.g. IP-based, backed by Vercel KV / Upstash Redis)
-// that rejects requests exceeding N per hour per IP regardless of client state.
+// This is a client-side, localStorage-based limiter for the public demo
+// only. It is NOT a real rate limit on its own -- it's trivially bypassed by
+// clearing localStorage, switching browsers, or using incognito mode. The
+// actual cost-control backstop is server-side: client/api/generate.js
+// enforces its own per-IP limit (ANONYMOUS_RATE_LIMIT, 3/hour) independent
+// of anything tracked here. This client-side check exists purely for UX --
+// so a demo visitor gets an immediate, friendly "you're rate limited"
+// message instead of waiting on a round trip just to get a 429.
 export function checkDemoRateLimit() {
   const now = Date.now();
   let timestamps = [];

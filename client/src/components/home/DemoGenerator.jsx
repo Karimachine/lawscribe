@@ -26,11 +26,11 @@ function DemoGenerator() {
     setError('');
     setShowSignupPrompt(false);
 
-    // TODO: client-side only — see lib/demoRateLimit.js for why this isn't a
-    // real safeguard and what to replace it with before relying on it in prod.
+    // Client-side only, for immediate UX feedback -- the real backstop is
+    // generate.js's own server-side per-IP limit. See lib/demoRateLimit.js.
     const rateLimit = checkDemoRateLimit();
     if (!rateLimit.allowed) {
-      setError(`You've reached the demo limit for this hour. Try again in about ${rateLimit.minutesLeft} minute(s), or sign up for unlimited access.`);
+      setError(`You've reached the demo limit for this hour. Try again in about ${rateLimit.minutesLeft} minute(s), or sign up for a free account — 20 generations/hour.`);
       setShowSignupPrompt(true);
       return;
     }
@@ -54,7 +54,7 @@ function DemoGenerator() {
       if (err.status === 429) {
         setError(
           err.serverMessage ||
-            "You've reached the demo limit for this hour. Try again later, or sign up for unlimited access."
+            "You've reached the demo limit for this hour. Try again later, or sign up for a free account — 20 generations/hour."
         );
         setShowSignupPrompt(true);
         return;
@@ -114,7 +114,10 @@ function DemoGenerator() {
 
             {showSignupPrompt && (
               <div className="demo-signup-prompt">
-                <p>Like what you see? Create a free account to generate unlimited, full-length documents and save them.</p>
+                <p>
+                  Like what you see? Create a free account to save up to 3 full-length documents a month (NDA and
+                  Service Contract) — or upgrade for the full document library.
+                </p>
                 <Link to="/login" className="btn-primary">
                   Sign Up Free
                 </Link>
