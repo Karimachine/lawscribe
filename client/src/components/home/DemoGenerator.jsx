@@ -39,7 +39,22 @@ function DemoGenerator() {
     setGeneratedText('');
 
     try {
-      const content = await generateDocument({ prompt: promptText, documentType: activeDoc.title });
+      const content = await generateDocument({
+        prompt: promptText,
+        documentType: activeDoc.title,
+        // Renders the preview as it streams in rather than leaving it
+        // blank for the full generation time -- see generate.js /
+        // generateDocument.js for why this is streamed. Truncating on
+        // every delta (not just the final content) is safe: once
+        // fullSoFar crosses DEMO_PREVIEW_CHAR_LIMIT the truncated prefix
+        // stops changing, so the display just naturally settles once the
+        // preview cap is reached instead of visibly "untruncating."
+        onDelta: (_delta, fullSoFar) => {
+          const truncated =
+            fullSoFar.length > DEMO_PREVIEW_CHAR_LIMIT ? `${fullSoFar.slice(0, DEMO_PREVIEW_CHAR_LIMIT).trim()}…` : fullSoFar;
+          setGeneratedText(truncated);
+        }
+      });
       const truncated =
         content.length > DEMO_PREVIEW_CHAR_LIMIT ? `${content.slice(0, DEMO_PREVIEW_CHAR_LIMIT).trim()}…` : content;
       setGeneratedText(truncated);

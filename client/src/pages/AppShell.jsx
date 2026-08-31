@@ -870,7 +870,11 @@ function AppShell() {
       const content = await generateDocument({
         prompt: promptText,
         documentType: activeDoc.title,
-        accessToken: session.access_token
+        accessToken: session.access_token,
+        // Renders the document as it streams in rather than leaving the
+        // panel empty for the full generation time -- see generate.js /
+        // generateDocument.js for why this is streamed.
+        onDelta: (_delta, fullSoFar) => setGeneratedText(fullSoFar)
       });
       setGeneratedText(content || 'Document generated successfully.');
     } catch (error) {
